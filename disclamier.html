@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driftwood Foliage · Disclaimer</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as journal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #2c241c;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ----- brand palette (inherited) ----- */
+    :root {
+      --sand: #e8ddd0;
+      --driftwood: #b8a392;
+      --deepsoil: #3a2e26;
+      --lichen: #8ba58a;
+      --clay: #c47a5a;
+      --paper: #fcf8f2;
+      --shadow-sm: 0 6px 18px rgba(48, 35, 26, 0.06);
+      --shadow-md: 0 12px 32px rgba(48, 35, 26, 0.10);
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 60px 12px 60px 12px;
+    }
+
+    /* ----- typography (matching) ----- */
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      line-height: 1.1;
+      color: var(--deepsoil);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      color: var(--deepsoil);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #5f4d3e;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- navigation (exact copy) ----- */
+    .nav-drift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 2px solid rgba(184, 163, 146, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--deepsoil);
+      border-radius: 60% 40% 50% 30% / 40% 50% 30% 60%;
+      display: inline-block;
+      position: relative;
+      box-shadow: inset -2px -2px 0 #8ba58a;
+    }
+    .logo-icon::after {
+      content: "🌿";
+      font-size: 1.8rem;
+      position: absolute;
+      top: -6px;
+      left: 4px;
+      transform: rotate(12deg);
+    }
+
+    .logo-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      color: var(--deepsoil);
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deepsoil);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* ----- privacy / cookies / disclaimer page specific layout ----- */
+    .privacy-header {
+      padding: 4rem 0 1.5rem;
+      text-align: center;
+    }
+    .privacy-header .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      background: rgba(196, 122, 90, 0.08);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .privacy-card {
+      background: var(--paper);
+      padding: 3rem 3rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(184, 163, 146, 0.15);
+      margin: 2rem 0 3rem;
+    }
+
+    .privacy-card h2 {
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.8rem;
+    }
+    .privacy-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .privacy-card p {
+      margin-bottom: 1.2rem;
+      color: #2f2721;
+    }
+    .privacy-card ul, .privacy-card ol {
+      margin: 0.5rem 0 1.5rem 1.8rem;
+      color: #2f2721;
+    }
+    .privacy-card li {
+      margin-bottom: 0.4rem;
+    }
+    .privacy-card .highlight-box {
+      background: #f5efe8;
+      padding: 1.5rem 2rem;
+      border-radius: 2rem 0.5rem 2rem 0.5rem;
+      margin: 1.8rem 0;
+      border-left: 4px solid var(--clay);
+    }
+
+    .privacy-card a {
+      color: var(--clay);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+    .privacy-card a:hover {
+      color: var(--deepsoil);
+    }
+
+    .last-updated {
+      font-size: 0.9rem;
+      color: #5f4d3e;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #dccfc2;
+      text-align: right;
+      font-style: italic;
+    }
+
+    /* ----- disclaimer extra: subtle notice ----- */
+    .disclaimer-notice {
+      background: #f0ebe4;
+      padding: 1rem 2rem;
+      border-radius: 60px 12px 60px 12px;
+      display: inline-block;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #3a2e26;
+      border: 1px solid rgba(184, 163, 146, 0.3);
+    }
+
+    /* footer (exact copy) */
+    .footer-drift {
+      margin-top: 4rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid rgba(184, 163, 146, 0.3);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-drift .col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-drift ul {
+      list-style: none;
+    }
+    .footer-drift ul li {
+      margin: 0.6rem 0;
+    }
+    .footer-drift a {
+      text-decoration: none;
+      color: #4f3f33;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .footer-drift a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .footer-drift {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .privacy-card {
+        padding: 1.8rem;
+      }
+      .footer-drift {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (identical) -->
+  <nav class="nav-drift">
+    <a href="#" class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Driftwood<span>Foliage</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclaimer.html" style="border-bottom-color: var(--clay); color: var(--clay);">DISCLAIMER</a></li>
+    </ul>
+  </nav>
+
+  <!-- disclaimer header -->
+  <div class="privacy-header">
+    <div class="eyebrow">⚖️ · read with care</div>
+    <h1>Disclaimer &nbsp;<span style="color: var(--clay);">Notice</span></h1>
+    <p class="subtitle" style="max-width:650px; margin:1rem auto 0;">Honest words, rooted in experience — but always your own garden to tend.</p>
+  </div>
+
+  <!-- disclaimer content card -->
+  <div class="privacy-card">
+    <p style="font-size:1.1rem;"><strong>Effective date:</strong> 1 January 2026</p>
+    <p>Welcome to Driftwood Foliage. The content we share — from journal entries to practical guides — is offered in the spirit of learning and connection. Please read this disclaimer carefully before using our site.</p>
+
+    <!-- subtle inline badge -->
+    <div class="disclaimer-notice">🌱  for informational &amp; educational purposes only</div>
+
+    <h2>1. General information</h2>
+    <p>All content published on Driftwood Foliage is for general informational and educational purposes only. It is not intended to be a substitute for professional advice, whether horticultural, medical, legal, or otherwise. Always seek the guidance of a qualified expert with any questions you may have regarding plants, gardening, or related topics.</p>
+
+    <h2>2. Accuracy &amp; completeness</h2>
+    <p>We strive to ensure that the information we provide is accurate, up‑to‑date, and useful. However, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the articles, guides, or other content on this site. Any reliance you place on such information is strictly at your own risk.</p>
+
+    <div class="highlight-box">
+      <p style="margin-bottom: 0; font-weight: 500;">🧑‍🌾 <strong>Our promise:</strong> we write from experience and research, but every garden is unique. What thrives in one climate may not in another. We encourage you to adapt our suggestions to your own conditions.</p>
+    </div>
+
+    <h2>3. External links</h2>
+    <p>Our site may contain links to external websites or resources. We provide these links for your convenience and further reading. Driftwood Foliage does not endorse or assume responsibility for the content, privacy practices, or terms of use of any third‑party sites.</p>
+
+    <h2>4. Affiliate &amp; advertising disclosure</h2>
+    <p>Some of the links on this site may be affiliate links. If you click on an affiliate link and make a purchase, we may receive a small commission at no extra cost to you. We only recommend products or services that we genuinely believe in. We also occasionally feature sponsored content, which will be clearly marked as such.</p>
+
+    <h2>5. Personal responsibility</h2>
+    <p>Your use of the information on this website is solely at your own risk. It is your responsibility to verify any information before relying on it. We are not liable for any loss or damage arising from your use of our site or from any content we publish.</p>
+
+    <h2>6. Changes to this disclaimer</h2>
+    <p>We may update this disclaimer from time to time. Any changes will be posted on this page with an updated effective date. We encourage you to review this page periodically to stay informed.</p>
+
+    <p>If you have any questions about this disclaimer, please <a href="contact.html">reach out to us</a> — we're always happy to clarify.</p>
+
+    <div class="last-updated">
+      ⚖️ Last updated: 10 July 2026
+    </div>
+  </div>
+
+  <!-- footer (exact copy) -->
+  <footer class="footer-drift">
+    <div class="col">
+      <h4>Driftwood Foliage</h4>
+      <p style="max-width:260px; color:#5f4d3e;">An atelier for the wild-hearted gardener. Since 2018.</p>
+      <p style="margin-top:0.8rem; font-size:0.8rem;">© 2026 · all rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#">Blog</a></li><li><a href="#">Categories</a></li><li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li><li><a href="#">Authors</a></li><li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie Policy</a></li>
+        <li><a href="#" style="border-bottom-color: var(--clay); color: var(--clay);">Disclaimer</a></li>
+        <li><a href="#">Editorial Policy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Resources</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

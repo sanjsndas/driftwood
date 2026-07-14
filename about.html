@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Driftwood Foliage Atelier</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to journal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #2c241c;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --sand: #e8ddd0;
+      --driftwood: #b8a392;
+      --deepsoil: #3a2e26;
+      --lichen: #8ba58a;
+      --clay: #c47a5a;
+      --paper: #fcf8f2;
+      --shadow-sm: 0 6px 18px rgba(48, 35, 26, 0.06);
+      --shadow-md: 0 12px 32px rgba(48, 35, 26, 0.10);
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 60px 12px 60px 12px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 5.6rem);
+      line-height: 1.1;
+      color: var(--deepsoil);
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.2;
+      color: var(--deepsoil);
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #5f4d3e;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- navigation (identical) ----- */
+    .nav-drift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 2px solid rgba(184, 163, 146, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--deepsoil);
+      border-radius: 60% 40% 50% 30% / 40% 50% 30% 60%;
+      display: inline-block;
+      position: relative;
+      box-shadow: inset -2px -2px 0 #8ba58a;
+    }
+    .logo-icon::after {
+      content: "🌿";
+      font-size: 1.8rem;
+      position: absolute;
+      top: -6px;
+      left: 4px;
+      transform: rotate(12deg);
+    }
+
+    .logo-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      color: var(--deepsoil);
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deepsoil);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* ----- about page specific styles (driftwood editorial) ----- */
+    .about-hero {
+      padding: 4rem 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-hero h1 {
+      margin-bottom: 1.2rem;
+    }
+
+    .about-hero .lead {
+      font-size: 1.3rem;
+      color: #4d3d31;
+      max-width: 540px;
+      margin-bottom: 1.8rem;
+    }
+
+    .about-image-block {
+      background: var(--sand);
+      border-radius: var(--radius-card);
+      padding: 2rem 1rem 1rem 1rem;
+      box-shadow: var(--shadow-md);
+      transform: rotate(1deg);
+      transition: 0.2s;
+    }
+    .about-image-block img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 30px 10px 30px 10px;
+      filter: sepia(0.12);
+      background: #d6cbbc;
+    }
+    .about-image-block figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #6a5b4c;
+      text-align: right;
+      font-style: italic;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin: 4rem 0 5rem;
+    }
+
+    .mission-card {
+      background: var(--paper);
+      padding: 2.2rem 1.8rem 2.5rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(184, 163, 146, 0.15);
+    }
+    .mission-card:nth-child(2) {
+      border-radius: 1rem 3rem 1rem 3rem;
+      background: #f5efe8;
+      transform: translateY(-0.5rem);
+    }
+    .mission-card:nth-child(3) {
+      border-radius: 3rem 0.5rem 3rem 0.5rem;
+      background: #eee9e2;
+      box-shadow: var(--shadow-md);
+    }
+    .mission-card .card-icon {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+    .mission-card h3 {
+      font-size: 1.6rem;
+      margin: 0.5rem 0 0.8rem;
+      font-family: 'Instrument Serif', serif;
+    }
+    .mission-card p {
+      font-size: 0.95rem;
+      color: #4f4034;
+    }
+
+    .story-block {
+      background: #e8dfd5;
+      padding: 4rem 3.5rem;
+      border-radius: 80px 20px 80px 20px;
+      margin: 3rem 0 5rem;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .story-content h2 {
+      margin-bottom: 0.8rem;
+    }
+    .story-content p {
+      font-size: 1.05rem;
+      color: #2f251e;
+      margin-bottom: 1.4rem;
+    }
+    .story-content blockquote {
+      border-left: 6px solid var(--clay);
+      padding-left: 1.8rem;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #3e3127;
+      background: rgba(255, 248, 240, 0.3);
+      border-radius: 0 20px 20px 0;
+      margin: 1.5rem 0;
+    }
+
+    .story-image img {
+      width: 100%;
+      border-radius: 40px 10px 40px 10px;
+      box-shadow: var(--shadow-sm);
+      background: #bfb09e;
+      filter: contrast(1.02) saturate(0.9);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin: 3rem 0 5rem;
+    }
+
+    .team-card {
+      background: var(--paper);
+      padding: 2rem 1.5rem;
+      border-radius: 40px 10px 40px 10px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      border: 1px solid rgba(184, 163, 146, 0.2);
+    }
+    .team-card .avatar {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .team-card h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.6rem;
+      margin: 0.4rem 0 0.2rem;
+    }
+    .team-card .role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--clay);
+      margin-bottom: 0.8rem;
+    }
+    .team-card p {
+      font-size: 0.9rem;
+      color: #4f4034;
+    }
+
+    .footer-drift {
+      margin-top: 4rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid rgba(184, 163, 146, 0.3);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-drift .col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-drift ul {
+      list-style: none;
+    }
+    .footer-drift ul li {
+      margin: 0.6rem 0;
+    }
+    .footer-drift a {
+      text-decoration: none;
+      color: #4f3f33;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .footer-drift a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      border: 2px solid var(--deepsoil);
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--deepsoil);
+      transition: 0.25s;
+    }
+    .btn-outline:hover {
+      background: var(--deepsoil);
+      color: #f7f3ed;
+    }
+
+    @media (max-width: 900px) {
+      .about-hero, .story-block {
+        grid-template-columns: 1fr;
+      }
+      .mission-grid, .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-drift {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .mission-grid, .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .story-block {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (exactly as journal) -->
+  <nav class="nav-drift">
+    <a href="#" class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Driftwood<span>Foliage</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="border-bottom-color: var(--clay);">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+  </nav>
+
+  <!-- ABOUT PAGE CONTENT -->
+  <section class="about-hero">
+    <div>
+      <h1>Rooted in <br>driftwood philosophy</h1>
+      <p class="lead">An atelier where wild cultivation meets quiet craft. We are gardeners, writers, and slow-design advocates.</p>
+      <p style="color: #4d3d31; max-width: 500px;">Founded in 2018, Driftwood Foliage emerged from a coastal garden experiment — blending permaculture, heritage seeds, and the beauty of found wood.</p>
+      <a href="#" class="btn-outline" style="margin-top: 2rem;">Our manifesto →</a>
+    </div>
+    <div class="about-image-block">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23d6cbbc'/%3E%3Cpath d='M80 200 Q180 80 300 160 T480 200 L500 320 L100 320 Z' fill='%23b8a392' opacity='0.4'/%3E%3Ccircle cx='420' cy='130' r='70' fill='%238ba58a' opacity='0.25'/%3E%3C/svg%3E" alt="Driftwood atelier landscape">
+      <figcaption>Our coastal garden · driftwood &amp; lichen</figcaption>
+    </div>
+  </section>
+
+  <!-- mission pillars (similar to knowledge clusters) -->
+  <div class="mission-grid">
+    <div class="mission-card">
+      <span class="card-icon">🌱</span>
+      <h3>Regenerative soil</h3>
+      <p>We treat soil as a living system. No-dig, cover crops, and fungal networks are our foundation.</p>
+    </div>
+    <div class="mission-card">
+      <span class="card-icon">🪵</span>
+      <h3>Driftwood craft</h3>
+      <p>Using only found wood, we build trellises, borders, and sculptures that age with the garden.</p>
+    </div>
+    <div class="mission-card">
+      <span class="card-icon">📖</span>
+      <h3>Storytelling</h3>
+      <p>Every plant has a narrative. Our journal documents failures, breakthroughs, and seasonal rhythm.</p>
+    </div>
+  </div>
+
+  <!-- longform story (editorial) -->
+  <article class="story-block">
+    <div class="story-content">
+      <h2>From driftwood to foliage</h2>
+      <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color: var(--clay); margin-bottom:0.8rem;">The atelier origin</div>
+      <p><strong>In the winter of 2018</strong>, we began collecting driftwood along the North Sea coast. What started as a sculptural hobby evolved into a holistic gardening philosophy — one that embraces imperfection, patience, and the intelligence of wild plants.</p>
+      <blockquote>“We don’t tame nature; we listen to it. Our role is to arrange, not to control.”</blockquote>
+      <p>Today, Driftwood Foliage is a small team of horticulturists, designers, and writers. We run a trial garden, a seed library, and an online journal that reaches thousands of fellow growers.</p>
+      <a href="#" class="btn-outline" style="padding:0.5rem 2rem; font-size:0.9rem;">Read the full story →</a>
+    </div>
+    <div class="story-image">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='400' viewBox='0 0 500 400'%3E%3Crect width='500' height='400' fill='%23b8a392'/%3E%3Cpath d='M80 250 L160 120 L280 180 L380 100 L440 220 L360 340 L140 340 Z' fill='%238ba58a' opacity='0.5'/%3E%3C/svg%3E" alt="Driftwood garden installation">
+    </div>
+  </article>
+
+  <!-- team section (unique to about) -->
+  <h2 style="margin: 3rem 0 1rem;">The atelier collective</h2>
+  <p class="subtitle" style="margin-bottom: 2rem;">Gardeners, writers, and root-diggers.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <span class="avatar">🌿</span>
+      <h4>Elara Moss</h4>
+      <div class="role">Head gardener · founder</div>
+      <p>Elara has spent 15 years working with coastal perennials and has a deep love for lichen.</p>
+    </div>
+    <div class="team-card">
+      <span class="avatar">🍂</span>
+      <h4>Thorne Birch</h4>
+      <div class="role">Soil ecologist</div>
+      <p>Thorne studies mycorrhizal networks and runs our seed trial program. He believes in ‘farming fungi’.</p>
+    </div>
+    <div class="team-card">
+      <span class="avatar">📝</span>
+      <h4>Wren Silvius</h4>
+      <div class="role">Editor · Journal</div>
+      <p>Wren translates garden wisdom into words. She curates the field notes and interviews growers.</p>
+    </div>
+  </div>
+
+  <!-- footer (identical) -->
+  <footer class="footer-drift">
+    <div class="col">
+      <h4>Driftwood Foliage</h4>
+      <p style="max-width:260px; color:#5f4d3e;">An atelier for the wild-hearted gardener. Since 2018.</p>
+      <p style="margin-top:0.8rem; font-size:0.8rem;">© 2026 · all rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#">Blog</a></li><li><a href="#">Categories</a></li><li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li><li><a href="#">Authors</a></li><li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Disclaimer</a></li><li><a href="#">Editorial Policy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Resources</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

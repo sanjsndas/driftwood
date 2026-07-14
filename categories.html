@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories · Driftwood Foliage Atelier</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to journal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #2c241c;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --sand: #e8ddd0;
+      --driftwood: #b8a392;
+      --deepsoil: #3a2e26;
+      --lichen: #8ba58a;
+      --clay: #c47a5a;
+      --paper: #fcf8f2;
+      --shadow-sm: 0 6px 18px rgba(48, 35, 26, 0.06);
+      --shadow-md: 0 12px 32px rgba(48, 35, 26, 0.10);
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 60px 12px 60px 12px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 5.6rem);
+      line-height: 1.1;
+      color: var(--deepsoil);
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.2;
+      color: var(--deepsoil);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+      font-family: 'Instrument Serif', serif;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #5f4d3e;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- navigation (identical) ----- */
+    .nav-drift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 2px solid rgba(184, 163, 146, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--deepsoil);
+      border-radius: 60% 40% 50% 30% / 40% 50% 30% 60%;
+      display: inline-block;
+      position: relative;
+      box-shadow: inset -2px -2px 0 #8ba58a;
+    }
+    .logo-icon::after {
+      content: "🌿";
+      font-size: 1.8rem;
+      position: absolute;
+      top: -6px;
+      left: 4px;
+      transform: rotate(12deg);
+    }
+
+    .logo-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      color: var(--deepsoil);
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deepsoil);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* ----- categories hero ----- */
+    .categories-hero {
+      padding: 3rem 0 1.5rem;
+      border-bottom: 1px solid rgba(184, 163, 146, 0.2);
+      margin-bottom: 2.5rem;
+    }
+
+    .categories-hero .meta {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: #6a5b4c;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .categories-hero .meta span {
+      background: #e8ddd0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* ----- categories grid (main feature) ----- */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2.2rem;
+      margin: 3rem 0 4rem;
+    }
+
+    .category-card {
+      background: var(--paper);
+      border-radius: var(--radius-card);
+      padding: 2rem 1.8rem 2.2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(184, 163, 146, 0.12);
+      transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--driftwood);
+    }
+
+    .category-card .icon {
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .category-card h3 {
+      font-size: 1.8rem;
+      font-family: 'Instrument Serif', serif;
+      margin: 0.4rem 0 0.2rem;
+      color: var(--deepsoil);
+    }
+
+    .category-card p {
+      font-size: 0.95rem;
+      color: #4f3f33;
+      margin: 0.5rem 0 1.2rem;
+      flex: 1;
+    }
+
+    .category-card .count {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--clay);
+      border-top: 1px solid rgba(184, 163, 146, 0.2);
+      padding-top: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .category-tag {
+      display: inline-block;
+      background: #e8ddd0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: #3a2e26;
+      align-self: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ----- extra: featured categories (inline) ----- */
+    .featured-categories {
+      background: #f5efe8;
+      padding: 2rem 2.5rem;
+      border-radius: 60px 12px 60px 12px;
+      margin: 2rem 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2rem 2.5rem;
+    }
+
+    .featured-categories span {
+      font-weight: 500;
+      color: var(--deepsoil);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .featured-categories .pill {
+      background: var(--paper);
+      padding: 0.3rem 1.4rem;
+      border-radius: 60px;
+      border: 1px solid var(--driftwood);
+      font-size: 0.9rem;
+      color: var(--deepsoil);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .featured-categories .pill:hover {
+      background: var(--deepsoil);
+      color: #f7f3ed;
+      border-color: var(--deepsoil);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      border: 2px solid var(--deepsoil);
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--deepsoil);
+      transition: 0.25s;
+    }
+    .btn-outline:hover {
+      background: var(--deepsoil);
+      color: #f7f3ed;
+    }
+
+    /* ----- footer (identical) ----- */
+    .footer-drift {
+      margin-top: 4rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid rgba(184, 163, 146, 0.3);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-drift .col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-drift ul {
+      list-style: none;
+    }
+    .footer-drift ul li {
+      margin: 0.6rem 0;
+    }
+    .footer-drift a {
+      text-decoration: none;
+      color: #4f3f33;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .footer-drift a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    @media (max-width: 900px) {
+      .footer-drift {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-drift {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .featured-categories {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (exactly as journal) -->
+  <nav class="nav-drift">
+    <a href="#" class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Driftwood<span>Foliage</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html" style="border-bottom-color: var(--clay);">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+  </nav>
+
+  <!-- CATEGORIES PAGE HEADER -->
+  <div class="categories-hero">
+    <h1>🌱 Categories</h1>
+    <div class="meta">
+      <span>📚 12 topics</span>
+      <span>🌿 86 articles</span>
+    </div>
+    <p class="subtitle" style="max-width: 640px; margin-top: 0.8rem;">Wander through our garden of stories — each category is a different bed, tended with care.</p>
+  </div>
+
+  <!-- FEATURED / QUICK PILLS -->
+  <div class="featured-categories">
+    <span>🌾 tend these beds:</span>
+    <a href="#" class="pill">Soil &amp; Compost</a>
+    <a href="#" class="pill">Perennial Wisdom</a>
+    <a href="#" class="pill">Wildlife &amp; Pollinators</a>
+    <a href="#" class="pill">Seasonal Almanac</a>
+    <a href="#" class="pill">Herbal Lore</a>
+    <a href="#" class="pill">Garden Design</a>
+  </div>
+
+  <!-- CATEGORIES GRID -->
+  <div class="categories-grid">
+
+    <div class="category-card">
+      <div class="icon">🌻</div>
+      <span class="category-tag">editor’s pick</span>
+      <h3>Floral &amp; Ornamental</h3>
+      <p>From heirloom roses to wildflower meadows — beauty that blooms with purpose.</p>
+      <div class="count">14 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🥬</div>
+      <span class="category-tag">kitchen garden</span>
+      <h3>Edible &amp; Culinary</h3>
+      <p>Vegetables, herbs, and fruits — grow your pantry and nourish the table.</p>
+      <div class="count">11 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🪴</div>
+      <span class="category-tag">indoor</span>
+      <h3>Houseplant Alchemy</h3>
+      <p>Bring the outside in with leafy companions, from ferns to fiddle-leaf figs.</p>
+      <div class="count">9 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🌳</div>
+      <span class="category-tag">woody</span>
+      <h3>Shrubs &amp; Trees</h3>
+      <p>Structure, shade, and shelter — the backbone of any garden.</p>
+      <div class="count">7 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🐝</div>
+      <span class="category-tag">biodiversity</span>
+      <h3>Pollinator Pathways</h3>
+      <p>Bees, butterflies, birds — how to create a haven for all creatures.</p>
+      <div class="count">10 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🌧️</div>
+      <span class="category-tag">rhythms</span>
+      <h3>Seasonal Almanac</h3>
+      <p>Planting by the moon, frost dates, and the quiet wisdom of the year.</p>
+      <div class="count">8 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🌱</div>
+      <span class="category-tag">foundations</span>
+      <h3>Soil &amp; Compost</h3>
+      <p>Healthy soil is the heart of the garden. Tips, teas, and black gold.</p>
+      <div class="count">6 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🧺</div>
+      <span class="category-tag">craft</span>
+      <h3>Herbal &amp; Wildcraft</h3>
+      <p>Foraging, drying, and making — tinctures, teas, and natural dyes.</p>
+      <div class="count">5 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🪓</div>
+      <span class="category-tag">design</span>
+      <h3>Garden Architecture</h3>
+      <p>Paths, pergolas, and stone walls — the bones of your outdoor room.</p>
+      <div class="count">4 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">📖</div>
+      <span class="category-tag">lore</span>
+      <h3>Gardener’s Notebook</h3>
+      <p>Journal entries, poetry, and reflections from the atelier.</p>
+      <div class="count">8 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🌿</div>
+      <span class="category-tag">sustainability</span>
+      <h3>Regenerative Practices</h3>
+      <p>No-dig, permaculture, and tending the earth with care.</p>
+      <div class="count">6 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="icon">🍂</div>
+      <span class="category-tag">slow living</span>
+      <h3>Mindful Gardening</h3>
+      <p>Gardening as meditation, patience, and connection to place.</p>
+      <div class="count">5 articles</div>
+    </div>
+  </div>
+
+  <!-- extra: call to action / explore -->
+  <div style="text-align: center; margin: 2rem 0 3rem;">
+    <p style="font-size: 1.1rem; color: #3a2e26; max-width: 520px; margin: 0 auto 1.5rem;">🌾 “The garden is a mirror of the heart. Which path will you wander today?”</p>
+    <a href="#" class="btn-outline">Browse all articles</a>
+  </div>
+
+  <!-- footer (identical) -->
+  <footer class="footer-drift">
+    <div class="col">
+      <h4>Driftwood Foliage</h4>
+      <p style="max-width:260px; color:#5f4d3e;">An atelier for the wild-hearted gardener. Since 2018.</p>
+      <p style="margin-top:0.8rem; font-size:0.8rem;">© 2026 · all rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#">Blog</a></li><li><a href="#">Categories</a></li><li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li><li><a href="#">Authors</a></li><li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Disclaimer</a></li><li><a href="#">Editorial Policy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Resources</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

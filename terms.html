@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Driftwood Foliage Atelier</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to journal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #2c241c;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --sand: #e8ddd0;
+      --driftwood: #b8a392;
+      --deepsoil: #3a2e26;
+      --lichen: #8ba58a;
+      --clay: #c47a5a;
+      --paper: #fcf8f2;
+      --shadow-sm: 0 6px 18px rgba(48, 35, 26, 0.06);
+      --shadow-md: 0 12px 32px rgba(48, 35, 26, 0.10);
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 60px 12px 60px 12px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 5.6rem);
+      line-height: 1.1;
+      color: var(--deepsoil);
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.2;
+      color: var(--deepsoil);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+      font-family: 'Instrument Serif', serif;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #5f4d3e;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- navigation (identical) ----- */
+    .nav-drift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 2px solid rgba(184, 163, 146, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--deepsoil);
+      border-radius: 60% 40% 50% 30% / 40% 50% 30% 60%;
+      display: inline-block;
+      position: relative;
+      box-shadow: inset -2px -2px 0 #8ba58a;
+    }
+    .logo-icon::after {
+      content: "🌿";
+      font-size: 1.8rem;
+      position: absolute;
+      top: -6px;
+      left: 4px;
+      transform: rotate(12deg);
+    }
+
+    .logo-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      color: var(--deepsoil);
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deepsoil);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* ----- terms specific styles (editorial / legal) ----- */
+    .terms-hero {
+      padding: 3rem 0 1.5rem;
+      border-bottom: 1px solid rgba(184, 163, 146, 0.2);
+      margin-bottom: 2.5rem;
+    }
+
+    .terms-hero .meta {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: #6a5b4c;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .terms-hero .meta span {
+      background: #e8ddd0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    .terms-content {
+      max-width: 860px;
+      margin: 0 auto 4rem;
+      background: var(--paper);
+      padding: 3rem 3.5rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(184, 163, 146, 0.15);
+    }
+
+    .terms-content p {
+      margin-bottom: 1.4rem;
+      color: #2f251e;
+    }
+
+    .terms-content ul, .terms-content ol {
+      margin: 0.8rem 0 1.8rem 1.6rem;
+    }
+    .terms-content li {
+      margin-bottom: 0.5rem;
+    }
+
+    .terms-content .highlight-box {
+      background: #f5efe8;
+      padding: 1.8rem 2rem;
+      border-radius: 30px 6px 30px 6px;
+      margin: 2rem 0;
+      border-left: 6px solid var(--clay);
+    }
+
+    .terms-content .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .terms-footer-note {
+      margin-top: 3rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(184, 163, 146, 0.3);
+      font-size: 0.9rem;
+      color: #5f4d3e;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      border: 2px solid var(--deepsoil);
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--deepsoil);
+      transition: 0.25s;
+    }
+    .btn-outline:hover {
+      background: var(--deepsoil);
+      color: #f7f3ed;
+    }
+
+    .footer-drift {
+      margin-top: 4rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid rgba(184, 163, 146, 0.3);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-drift .col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-drift ul {
+      list-style: none;
+    }
+    .footer-drift ul li {
+      margin: 0.6rem 0;
+    }
+    .footer-drift a {
+      text-decoration: none;
+      color: #4f3f33;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .footer-drift a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    @media (max-width: 900px) {
+      .footer-drift {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .terms-content {
+        padding: 2rem 1.5rem;
+      }
+      .footer-drift {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (exactly as journal) -->
+  <nav class="nav-drift">
+    <a href="#" class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Driftwood<span>Foliage</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" style="border-bottom-color: var(--clay);">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">CATEGORIES</a>
+      <a href="disclamier.html">DISCLAMIER</a>
+    </div>
+  </nav>
+
+  <!-- TERMS PAGE HEADER -->
+  <div class="terms-hero">
+    <h1>Terms of service</h1>
+    <div class="meta">
+      <span>🌿 last updated: April 2026</span>
+      <span>📄 version 2.3</span>
+    </div>
+    <p class="subtitle" style="max-width: 640px; margin-top: 0.8rem;">By using Driftwood Foliage, you agree to these terms — rooted in respect, clarity, and the spirit of the garden.</p>
+  </div>
+
+  <!-- TERMS CONTENT (editorial, legal but warm) -->
+  <section class="terms-content">
+
+    <h2>1. Our soil, your use</h2>
+    <p>Welcome to Driftwood Foliage. We provide a space for gardeners, writers, and nature lovers to learn, share, and explore. By accessing our website, you agree to:</p>
+    <ul>
+      <li><strong>Use the site responsibly</strong> — respect our content, community, and the work of our contributors.</li>
+      <li><strong>Not misuse our intellectual property</strong> — all text, images, and design are protected by copyright.</li>
+      <li><strong>Engage with kindness</strong> — comments, questions, and feedback are welcome, but we do not tolerate harassment or spam.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <p><strong>🌱 A note on community:</strong> We believe in gentle exchange. If you share our content, please credit us. If you have questions, reach out — we’re happy to help.</p>
+    </div>
+
+    <h2>2. Content ownership &amp; contributions</h2>
+    <p>All original content published on Driftwood Foliage — including articles, photographs, illustrations, and design — is the property of Driftwood Foliage Atelier or its respective authors. You may not reproduce, distribute, or commercially exploit any content without prior written consent.</p>
+    <p>If you submit content (comments, guest posts, or ideas), you grant us a non-exclusive, royalty-free license to publish and promote it across our platforms. We will always attribute your work.</p>
+
+    <h2>3. Privacy and data</h2>
+    <p>Your privacy is important to us. Our <a href="#" style="color: var(--clay); text-decoration: underline;">Privacy Policy</a> and <a href="#" style="color: var(--clay); text-decoration: underline;">Cookie Policy</a> explain how we collect and handle your data. By using our site, you consent to our data practices as described in those documents.</p>
+
+    <h2>4. External links &amp; third parties</h2>
+    <p>We sometimes link to external sites, tools, or resources. These are provided for convenience and inspiration. We are not responsible for the content, accuracy, or practices of third-party websites. Always review their policies before engaging.</p>
+
+    <h2>5. Disclaimers &amp; limitations</h2>
+    <ul>
+      <li><strong>Gardening advice:</strong> Our articles are based on experience and research, but every garden is unique. We cannot guarantee specific results.</li>
+      <li><strong>As-is basis:</strong> The site and its content are provided “as is” without warranties of any kind. We strive for accuracy but may contain errors.</li>
+      <li><strong>Liability:</strong> To the fullest extent permitted by law, Driftwood Foliage is not liable for any damages arising from your use of the site or reliance on its content.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <p><strong>🪵 Gardener’s wisdom:</strong> “We sow seeds, but we do not control the weather. Likewise, we share knowledge, but we cannot predict every outcome. Grow with curiosity, not certainty.”</p>
+    </div>
+
+    <h2>6. Changes to these terms</h2>
+    <p>We may update these Terms from time to time to reflect changes in our practices or legal requirements. We will notify you by posting the new terms on this page with a revised date. Your continued use of the site constitutes acceptance of the updated terms.</p>
+
+    <h2>7. Contact &amp; questions</h2>
+    <p>If you have any questions about these Terms, please reach out to us via our <a href="#" style="color: var(--clay); text-decoration: underline;">Contact page</a> or email us at <strong>hello@driftwoodfoliage.com</strong>.</p>
+
+    <div class="terms-footer-note">
+      <p>🌊 This agreement is governed by the laws of the coastal region we call home. We encourage fair, respectful use of our atelier’s work.</p>
+      <p style="margin-top: 0.8rem;">— The Driftwood Foliage team</p>
+    </div>
+
+  </section>
+
+  <!-- footer (identical) -->
+  <footer class="footer-drift">
+    <div class="col">
+      <h4>Driftwood Foliage</h4>
+      <p style="max-width:260px; color:#5f4d3e;">An atelier for the wild-hearted gardener. Since 2018.</p>
+      <p style="margin-top:0.8rem; font-size:0.8rem;">© 2026 · all rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#">Blog</a></li><li><a href="#">Categories</a></li><li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li><li><a href="#">Authors</a></li><li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Disclaimer</a></li><li><a href="#">Editorial Policy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Resources</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

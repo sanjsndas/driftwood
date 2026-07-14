@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driftwood Foliage · Privacy Policy</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (same as journal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #2c241c;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ----- brand palette (inherited) ----- */
+    :root {
+      --sand: #e8ddd0;
+      --driftwood: #b8a392;
+      --deepsoil: #3a2e26;
+      --lichen: #8ba58a;
+      --clay: #c47a5a;
+      --paper: #fcf8f2;
+      --shadow-sm: 0 6px 18px rgba(48, 35, 26, 0.06);
+      --shadow-md: 0 12px 32px rgba(48, 35, 26, 0.10);
+      --radius-card: 2.5rem 0.5rem 2.5rem 0.5rem;
+      --radius-btn: 60px 12px 60px 12px;
+    }
+
+    /* ----- typography (matching) ----- */
+    h1, h2, h3, h4 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      line-height: 1.1;
+      color: var(--deepsoil);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      color: var(--deepsoil);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #5f4d3e;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- navigation (exact copy) ----- */
+    .nav-drift {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 2px solid rgba(184, 163, 146, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--deepsoil);
+      border-radius: 60% 40% 50% 30% / 40% 50% 30% 60%;
+      display: inline-block;
+      position: relative;
+      box-shadow: inset -2px -2px 0 #8ba58a;
+    }
+    .logo-icon::after {
+      content: "🌿";
+      font-size: 1.8rem;
+      position: absolute;
+      top: -6px;
+      left: 4px;
+      transform: rotate(12deg);
+    }
+
+    .logo-text {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      color: var(--deepsoil);
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deepsoil);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* ----- privacy page specific layout ----- */
+    .privacy-header {
+      padding: 4rem 0 1.5rem;
+      text-align: center;
+    }
+    .privacy-header .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      background: rgba(196, 122, 90, 0.08);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .privacy-card {
+      background: var(--paper);
+      padding: 3rem 3rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(184, 163, 146, 0.15);
+      margin: 2rem 0 3rem;
+    }
+
+    .privacy-card h2 {
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.8rem;
+    }
+    .privacy-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .privacy-card p {
+      margin-bottom: 1.2rem;
+      color: #2f2721;
+    }
+    .privacy-card ul, .privacy-card ol {
+      margin: 0.5rem 0 1.5rem 1.8rem;
+      color: #2f2721;
+    }
+    .privacy-card li {
+      margin-bottom: 0.4rem;
+    }
+    .privacy-card .highlight-box {
+      background: #f5efe8;
+      padding: 1.5rem 2rem;
+      border-radius: 2rem 0.5rem 2rem 0.5rem;
+      margin: 1.8rem 0;
+      border-left: 4px solid var(--clay);
+    }
+
+    .privacy-card a {
+      color: var(--clay);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+    .privacy-card a:hover {
+      color: var(--deepsoil);
+    }
+
+    .last-updated {
+      font-size: 0.9rem;
+      color: #5f4d3e;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #dccfc2;
+      text-align: right;
+      font-style: italic;
+    }
+
+    /* footer (exact copy) */
+    .footer-drift {
+      margin-top: 4rem;
+      padding: 3.5rem 0 2rem;
+      border-top: 2px solid rgba(184, 163, 146, 0.3);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      font-size: 0.9rem;
+    }
+    .footer-drift .col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-drift ul {
+      list-style: none;
+    }
+    .footer-drift ul li {
+      margin: 0.6rem 0;
+    }
+    .footer-drift a {
+      text-decoration: none;
+      color: #4f3f33;
+      border-bottom: 1px dotted transparent;
+      transition: 0.2s;
+    }
+    .footer-drift a:hover {
+      border-bottom-color: var(--clay);
+      color: var(--clay);
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .footer-drift {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .privacy-card {
+        padding: 1.8rem;
+      }
+      .footer-drift {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (identical) -->
+  <nav class="nav-drift">
+    <a href="#" class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Driftwood<span>Foliage</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </ul>
+  </nav>
+
+  <!-- privacy header -->
+  <div class="privacy-header">
+    <div class="eyebrow">🔒 · data stewardship</div>
+    <h1>Privacy &nbsp;<span style="color: var(--clay);">Policy</span></h1>
+    <p class="subtitle" style="max-width:650px; margin:1rem auto 0;">How we handle your information with the same care we give our woodland.</p>
+  </div>
+
+  <!-- privacy content card -->
+  <div class="privacy-card">
+    <p style="font-size:1.1rem;"><strong>Effective date:</strong> 1 January 2026</p>
+    <p>At Driftwood Foliage, we believe in transparency and respect for your privacy. This policy describes how we collect, use, and protect your personal data when you interact with our atelier — online or in person.</p>
+
+    <h2>1. Information we collect</h2>
+    <p>We may collect the following types of information:</p>
+    <ul>
+      <li><strong>Contact details:</strong> name, email address, phone number, and postal address (when you sign up for our newsletter, place an order, or contact us).</li>
+      <li><strong>Preferences:</strong> your interests in workshops, products, or content categories.</li>
+      <li><strong>Website usage:</strong> anonymised analytics data (via cookies) to improve your experience.</li>
+    </ul>
+
+    <h2>2. How we use your data</h2>
+    <p>We use your information to:</p>
+    <ul>
+      <li>Respond to your enquiries and provide customer support.</li>
+      <li>Send you updates, seasonal offers, and atelier news (only if you opt in).</li>
+      <li>Improve our website and tailor content to your interests.</li>
+      <li>Process orders and workshop registrations.</li>
+    </ul>
+    <div class="highlight-box">
+      <p style="margin-bottom: 0; font-weight: 500;">🌱 <strong>Our promise:</strong> We never sell or rent your personal data to third parties. Your trust is the root of our relationship.</p>
+    </div>
+
+    <h2>3. Cookies & tracking</h2>
+    <p>We use minimal cookies to enhance functionality and gather anonymised usage statistics. You can manage your preferences via our <a href="cookies.html">Cookie Policy</a>. By continuing to use our site, you consent to our use of cookies.</p>
+
+    <h2>4. Data security</h2>
+    <p>We implement appropriate technical and organisational measures to protect your data against unauthorised access, loss, or alteration. All data is stored securely and access is restricted to essential personnel.</p>
+
+    <h2>5. Your rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Access, correct, or delete your personal data at any time.</li>
+      <li>Withdraw consent for marketing communications.</li>
+      <li>Request a copy of the data we hold about you.</li>
+    </ul>
+    <p>To exercise these rights, simply <a href="contact.html">contact us</a> — we’ll respond within 30 days.</p>
+
+    <h2>6. Third‑party links</h2>
+    <p>Our website may contain links to external sites (e.g., social media, resources). We are not responsible for the privacy practices of those platforms. We encourage you to review their policies.</p>
+
+    <h2>7. Children’s privacy</h2>
+    <p>Driftwood Foliage does not knowingly collect data from children under 13. If you believe a child has provided us with personal information, please contact us immediately.</p>
+
+    <h2>8. Updates to this policy</h2>
+    <p>We may revise this Privacy Policy from time to time. The latest version will always be available on this page, with the effective date noted above.</p>
+
+    <div class="last-updated">
+      🌿 Last updated: 10 July 2026
+    </div>
+  </div>
+
+  <!-- footer (exact copy) -->
+  <footer class="footer-drift">
+    <div class="col">
+      <h4>Driftwood Foliage</h4>
+      <p style="max-width:260px; color:#5f4d3e;">An atelier for the wild-hearted gardener. Since 2018.</p>
+      <p style="margin-top:0.8rem; font-size:0.8rem;">© 2026 · all rights reserved</p>
+    </div>
+    <div class="col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#">Blog</a></li><li><a href="#">Categories</a></li><li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li><li><a href="#">Authors</a></li><li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Disclaimer</a></li><li><a href="#">Editorial Policy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Resources</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
